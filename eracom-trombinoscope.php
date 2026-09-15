@@ -92,7 +92,7 @@ function trombinoscope_generer_tableau() {
  */
 add_filter( 'the_content', function ( $content ) {
     if ( is_page( 'trombinoscope' ) && in_the_loop() && is_main_query() ) {
-        $content .= trombinoscope_generer_tableau();
+        return trombinoscope_generer_tableau();
     }
     return $content;
 } );
