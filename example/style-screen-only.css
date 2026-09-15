@@ -1,0 +1,11 @@
+@media screen {
+	#Trombinoscope {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+	#Trombinoscope > div { 
+		flex: 0 0 12rem;
+		max-width: calc(50% - 0.5rem);
+	}
+}
