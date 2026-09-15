@@ -31,6 +31,34 @@ function trombinoscope_generer_tableau() {
 
     ob_start();
     ?>
+    <nav id="Interface">
+        <div class="filtre">
+            <h3>Filtre:</h3>
+            <ul class="tags">
+            <?php
+                $termes_filtre = get_terms( [
+                    'taxonomy'   => 'filiere',
+                    'hide_empty' => false,
+                ] );
+                if ( ! empty( $termes_filtre ) && ! is_wp_error( $termes_filtre ) ) {
+                    foreach ( $termes_filtre as $terme_filtre ) {
+                        $slug_filtre = sanitize_html_class( $terme_filtre->slug );
+                        echo '<li class="inactive">';
+                        echo '<input type="checkbox" class="' . esc_attr( $slug_filtre ) . '" onchange="change()">';
+                        echo '<span class="' . esc_attr( $slug_filtre ) . '">' . esc_html( $terme_filtre->slug ) . '</span>';
+                        echo '<label>' . esc_html( $terme_filtre->name ) . '</label>';
+                        echo '</li>';
+                    }
+                }
+            ?>
+            </ul>
+        </div>
+        <div class="search">
+            <h3>Recherche:</h3>
+            <input type="search" id="searchInput" oninput="filtreNom()">
+        </div>
+    </nav>
+    <h2 id="FiltresActives"><!-- eracom --></h2>
     <div id="Trombinoscope">
     <?php while ( $query->have_posts() ) : $query->the_post();
 
@@ -105,5 +133,6 @@ add_action( 'wp_enqueue_scripts', function () {
         wp_enqueue_style( 'trombinoscope', plugin_dir_url( __FILE__ ) . 'style.css' );
         wp_enqueue_style( 'trombinoscope-screen', plugin_dir_url( __FILE__ ) . 'style-screen-only.css' );
         wp_enqueue_style( 'trombinoscope-print', plugin_dir_url( __FILE__ ) . 'style-print-only.css' );
+        wp_enqueue_script( 'trombinoscope', plugin_dir_url( __FILE__ ) . 'script.js', [], false, true );
     }
 } );
