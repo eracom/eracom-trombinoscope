@@ -92,3 +92,14 @@ add_filter( 'the_content', function ( $content ) {
     }
     return $content;
 } );
+
+/**
+ * Chargement des feuilles de style uniquement sur la page "trombinoscope"
+ */
+add_action( 'wp_enqueue_scripts', function () {
+    if ( is_page( 'trombinoscope' ) ) {
+        wp_enqueue_style( 'trombinoscope', plugin_dir_url( __FILE__ ) . 'style.css' );
+        wp_enqueue_style( 'trombinoscope-screen', plugin_dir_url( __FILE__ ) . 'style-screen-only.css' );
+        wp_enqueue_style( 'trombinoscope-print', plugin_dir_url( __FILE__ ) . 'style-print-only.css' );
+    }
+} );
