@@ -31,54 +31,56 @@ function trombinoscope_generer_tableau() {
 
     ob_start();
     ?>
-    <table class="trombinoscope-tableau">
-        <thead>
-            <tr>
-                <th>Photo</th>
-                <th>Prénom</th>
-                <th>Nom de famille</th>
-                <th>Fonction</th>
-                <th>Filière</th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php while ( $query->have_posts() ) : $query->the_post();
+    <div id="Trombinoscope">
+    <?php while ( $query->have_posts() ) : $query->the_post();
 
-            $prenom   = get_field( 'prenom' );
-            $nom      = get_field( 'nom_de_famille' );
-            $fonction = get_field( 'fonction' );
-            $photo    = get_field( 'photo' ); // champ ACF de type Image
+        $prenom   = get_field( 'prenom' );
+        $nom      = get_field( 'nom_de_famille' );
+        $fonction = get_field( 'fonction' );
+        $photo    = get_field( 'photo' ); // champ ACF de type Image
+
+        // Termes de la taxonomie "filiere" : utilisés en classe CSS et en affichage
+        $termes    = get_the_terms( get_the_ID(), 'filiere' );
+        $classes   = array();
+        $tags_html = '';
+        if ( ! empty( $termes ) && ! is_wp_error( $termes ) ) {
+            foreach ( $termes as $terme ) {
+                $classe    = sanitize_html_class( $terme->slug );
+                $classes[] = $classe;
+                $tags_html .= sprintf( '<span class="%1$s">%2$s</span>', esc_attr( $classe ), esc_html( $terme->slug ) );
+            }
+        }
+
+        // ID sous la forme "nom_prenom" (ex: buclin_christine)
+        $id = sanitize_title( $nom . '-' . $prenom );
+        if ( $id === '' ) {
+            $id = get_post_field( 'post_name', get_the_ID() );
+        }
+        $id = str_replace( '-', '_', $id );
+        ?>
+        <div id="<?php echo esc_attr( $id ); ?>" class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
+            <?php
+            // Le champ ACF "image" peut retourner un tableau, un ID ou une URL
+            // selon le "Return Format" configuré dans ACF. On gère les 3 cas.
+            if ( is_array( $photo ) && ! empty( $photo['ID'] ) ) {
+                echo wp_get_attachment_image( $photo['ID'], 'thumbnail' );
+            } elseif ( is_numeric( $photo ) ) {
+                echo wp_get_attachment_image( $photo, 'thumbnail' );
+            } elseif ( is_string( $photo ) && $photo !== '' ) {
+                echo '<img src="' . esc_url( $photo ) . '" alt="">';
+            }
             ?>
-            <tr>
-                <td>
-                    <?php
-                    // Le champ ACF "image" peut retourner un tableau, un ID ou une URL
-                    // selon le "Return Format" configuré dans ACF. On gère les 3 cas.
-                    if ( is_array( $photo ) && ! empty( $photo['ID'] ) ) {
-                        echo wp_get_attachment_image( $photo['ID'], 'thumbnail' );
-                    } elseif ( is_numeric( $photo ) ) {
-                        echo wp_get_attachment_image( $photo, 'thumbnail' );
-                    } elseif ( is_string( $photo ) && $photo !== '' ) {
-                        echo '<img src="' . esc_url( $photo ) . '" alt="" width="80">';
-                    }
-                    ?>
-                </td>
-                <td><?php echo esc_html( $prenom ); ?></td>
-                <td><?php echo esc_html( $nom ); ?></td>
-                <td><?php echo esc_html( $fonction ); ?></td>
-                <td>
-                    <?php
-                    $termes = get_the_terms( get_the_ID(), 'filiere' );
-                    if ( ! empty( $termes ) && ! is_wp_error( $termes ) ) {
-                        $noms = wp_list_pluck( $termes, 'name' );
-                        echo esc_html( implode( ', ', $noms ) );
-                    }
-                    ?>
-                </td>
-            </tr>
-        <?php endwhile; wp_reset_postdata(); ?>
-        </tbody>
-    </table>
+            <?php if ( $tags_html !== '' ) : ?>
+                <p class="tags"><?php echo $tags_html; ?></p>
+            <?php endif; ?>
+            <p class="name">
+                <span class="firstName"><?php echo esc_html( $prenom ); ?></span>
+                <span class="lastName"><?php echo esc_html( $nom ); ?></span>
+            </p>
+            <p class="description"><?php echo esc_html( $fonction ); ?></p>
+        </div>
+    <?php endwhile; wp_reset_postdata(); ?>
+    </div>
     <?php
     return ob_get_clean();
 }
