@@ -3,7 +3,7 @@
  * Plugin Name: Trombinoscope Eracom
  * Description: Affiche un tableau du trombinoscope (CPT "trombinoscope" géré par ACF) sur la page dont le slug est "trombinoscope".
  * Version: 1.0
- * Author: 
+ * Author: Manuel Schmalstieg
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Sécurité : empêche l'accès direct au fichier
@@ -45,7 +45,7 @@ function trombinoscope_generer_tableau() {
                         $slug_filtre = sanitize_html_class( $terme_filtre->slug );
                         echo '<li class="inactive">';
                         echo '<input type="checkbox" class="' . esc_attr( $slug_filtre ) . '" onchange="change()">';
-                        echo '<span class="' . esc_attr( $slug_filtre ) . '">' . esc_html( $terme_filtre->slug ) . '</span>';
+                        echo '<span class="filiere ' . esc_attr( $slug_filtre ) . '">' . esc_html( $terme_filtre->slug ) . '</span>';
                         echo '<label>' . esc_html( $terme_filtre->name ) . '</label>';
                         echo '</li>';
                     }
@@ -101,7 +101,7 @@ function trombinoscope_generer_tableau() {
             }
             ?>
             <?php if ( $tags_html !== '' ) : ?>
-                <p class="tags"><?php echo $tags_html; ?></p>
+                <p class="tags filieres"><?php echo $tags_html; ?></p>
             <?php endif; ?>
             <p class="name">
                 <span class="firstName"><?php echo esc_html( $prenom ); ?></span>

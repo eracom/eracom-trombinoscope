@@ -56,22 +56,26 @@ p.version { text-align: right; font-size: 0.67rem; }
 	#spctrm-11-blue    { background : #36b; }
 	#spctrm-12-purple  { background : #639; }
 */
-.tags .CG		{ border-top: 0.5em solid #817; } /* magenta */
-.tags .CV		{ border-top: 0.5em solid #639; } /* purple */
-.tags .ES		{ border-top: 0.5em solid #09c; } /* pacific */
-.tags .GR		{ border-top: 0.5em solid #a36; } /* red */
-.tags .ID		{ border-top: 0.5em solid #36b; } /* blue */
-.tags .IG		{ border-top: 0.5em solid #c66; } /* scarlet */
-.tags .MP		{ border-top: 0.5em solid #ed0; } /* yellow */
-.tags .MS		{ border-top: 0.5em solid #9d5; } /* green*/
-.tags .PA		{ border-top: 0.5em solid #e94; } /* orange */
-.tags .RP		{ border-top: 0.5em solid #2cb; } /* teal */
-.tags .SAV		{ border-top: 0.5em solid #0bc; } /* cyan */
-.tags .SI		{ border-top: 0.5em solid #639; } /* purple*/
-.tags .SIM		{ border-top: 0.5em solid #888; } /* */
-.tags .ADMIN	{ border-top: 0.5em solid #888; } /* */
-.tags .DIR		{ border-top: 0.5em solid #888; } /* */
-.tags .STAFF	{ border-top: 0.5em solid #888; } /* */
+.tags .cg		{ border-top: 0.5em solid #817; } /* magenta */
+.tags .cv		{ border-top: 0.5em solid #639; } /* purple */
+.tags .es		{ border-top: 0.5em solid #09c; } /* pacific */
+.tags .gr		{ border-top: 0.5em solid #a36; } /* red */
+.tags .id		{ border-top: 0.5em solid #36b; } /* blue */
+.tags .ig		{ border-top: 0.5em solid #c66; } /* scarlet */
+.tags .mp		{ border-top: 0.5em solid #ed0; } /* yellow */
+.tags .ms		{ border-top: 0.5em solid #9d5; } /* green*/
+.tags .pa		{ border-top: 0.5em solid #e94; } /* orange */
+.tags .rp		{ border-top: 0.5em solid #2cb; } /* teal */
+.tags .sav		{ border-top: 0.5em solid #0bc; } /* cyan */
+.tags .si		{ border-top: 0.5em solid #639; } /* purple*/
+.tags .sim		{ border-top: 0.5em solid #888; } /* */
+.tags .admin	{ border-top: 0.5em solid #888; } /* */
+.tags .dir		{ border-top: 0.5em solid #888; } /* */
+.tags .staff	{ border-top: 0.5em solid #888; } /* */
+
+.filiere, .filieres {
+	text-transform: uppercase;
+}
 
 #Trombinoscope > div p.description { 
 		font-size: 0.75rem; 
@@ -110,9 +114,9 @@ p.version { text-align: right; font-size: 0.67rem; }
 	font-size: 0.85rem;
 }
 
-#Interface .tags span.ADMIN,
-#Interface .tags span.DIR,
-#Interface .tags span.STAFF{
+#Interface .tags span.admin,
+#Interface .tags span.dir,
+#Interface .tags span.staff{
 	font-weight: normal;
 }
 
