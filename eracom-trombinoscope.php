@@ -38,6 +38,7 @@ function trombinoscope_generer_tableau() {
                 <th>Prénom</th>
                 <th>Nom de famille</th>
                 <th>Fonction</th>
+                <th>Filière</th>
             </tr>
         </thead>
         <tbody>
@@ -65,6 +66,15 @@ function trombinoscope_generer_tableau() {
                 <td><?php echo esc_html( $prenom ); ?></td>
                 <td><?php echo esc_html( $nom ); ?></td>
                 <td><?php echo esc_html( $fonction ); ?></td>
+                <td>
+                    <?php
+                    $termes = get_the_terms( get_the_ID(), 'filiere' );
+                    if ( ! empty( $termes ) && ! is_wp_error( $termes ) ) {
+                        $noms = wp_list_pluck( $termes, 'name' );
+                        echo esc_html( implode( ', ', $noms ) );
+                    }
+                    ?>
+                </td>
             </tr>
         <?php endwhile; wp_reset_postdata(); ?>
         </tbody>
