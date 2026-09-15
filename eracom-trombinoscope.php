@@ -63,11 +63,13 @@ function trombinoscope_generer_tableau() {
             // Le champ ACF "image" peut retourner un tableau, un ID ou une URL
             // selon le "Return Format" configuré dans ACF. On gère les 3 cas.
             if ( is_array( $photo ) && ! empty( $photo['ID'] ) ) {
-                echo wp_get_attachment_image( $photo['ID'], 'thumbnail' );
+                echo wp_get_attachment_image( $photo['ID'], 'large' );
             } elseif ( is_numeric( $photo ) ) {
-                echo wp_get_attachment_image( $photo, 'thumbnail' );
+                echo wp_get_attachment_image( $photo, 'large' );
             } elseif ( is_string( $photo ) && $photo !== '' ) {
                 echo '<img src="' . esc_url( $photo ) . '" alt="">';
+            } else {
+                echo '<img src="' . esc_url( plugin_dir_url( __FILE__ ) . 'placeholder.webp' ) . '" alt="" width="480" height="640">';
             }
             ?>
             <?php if ( $tags_html !== '' ) : ?>
