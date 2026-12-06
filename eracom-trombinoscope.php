@@ -21,7 +21,8 @@ function trombinoscope_generer_tableau() {
     $query = new WP_Query( [
         'post_type'      => 'trombinoscope',
         'posts_per_page' => -1,
-        'orderby'        => 'title',
+        'meta_key'       => 'nom_de_famille',
+        'orderby'        => 'meta_value',
         'order'          => 'ASC',
     ] );
 
