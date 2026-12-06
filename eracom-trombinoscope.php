@@ -46,8 +46,10 @@ function trombinoscope_generer_tableau() {
                         $slug_filtre = sanitize_html_class( $terme_filtre->slug );
                         echo '<li class="inactive">';
                         echo '<input type="checkbox" id="filtre-' . esc_attr( $slug_filtre ) . '" class="' . esc_attr( $slug_filtre ) . '" onchange="change()">';
+                        echo '<label for="filtre-' . esc_attr( $slug_filtre ) . '">';
                         echo '<span class="filiere ' . esc_attr( $slug_filtre ) . '">' . esc_html( $terme_filtre->slug ) . '</span>';
-                        echo '<label for="filtre-' . esc_attr( $slug_filtre ) . '">' . esc_html( $terme_filtre->name ) . '</label>';
+                        echo esc_html( $terme_filtre->name );
+                        echo '</label>';
                         echo '</li>';
                     }
                 }
